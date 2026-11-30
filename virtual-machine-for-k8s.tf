@@ -45,7 +45,7 @@ resource "yandex_vpc_security_group" "vm-security-group" {
 resource "yandex_compute_instance" "my-vm" {
   name        = "my-vm"
   platform_id = "standard-v1"
-  zone        = "ru-central1-b"
+  zone        = "ru-central1-f"
 
   resources {
     cores  = "2"
