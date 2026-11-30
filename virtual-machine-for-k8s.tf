@@ -5,7 +5,7 @@
 locals {
   folder_id       = "" # Your cloud folder ID, same as for the Yandex Cloud provider.
   network_id      = "" # ID of the network created with the Yandex Managed Service for Kubernetes cluster.
-  subnet_id       = "" # ID of the subnet created with the Yandex Managed Service for Kubernetes cluster and located in the ru-central1-b availability zone.
+  subnet_id       = "" # ID of the subnet created with the Yandex Managed Service for Kubernetes cluster and located in the ru-central1-f availability zone.
   vm_username     = "" # Set the username to connect to the VM via SSH.
   vm_ssh_key_path = "" # Set the path to the SSH public key for the VM. Example: "~/.ssh/key.pub".
 }
