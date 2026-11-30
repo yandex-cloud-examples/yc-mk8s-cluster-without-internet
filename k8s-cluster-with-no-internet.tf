@@ -16,11 +16,11 @@ module "net" {
     },
     {
       "v4_cidr_blocks" : ["10.131.0.0/16"],
-      "zone" : "ru-central1-b"
+      "zone" : "ru-central1-d"
     },
     {
       "v4_cidr_blocks" : ["10.141.0.0/16"],
-      "zone" : "ru-central1-c"
+      "zone" : "ru-central1-f"
     },
   ]
 }
@@ -30,7 +30,7 @@ module "kube" {
   source                      = "git::https://github.com/terraform-yc-modules/terraform-yc-kubernetes.git"
   cluster_name                = "kube-regional-cluster"
   description                 = "Kubernetes cluster without internet access"
-  cluster_version             = "1.25"
+  cluster_version             = "1.35"
   network_id                  = module.net.vpc_id
   public_access               = false # No public address is assigned to the cluster.
   enable_cilium_policy        = true  # Tunnel mode is turned on.
@@ -38,7 +38,7 @@ module "kube" {
   master_locations = [for k, v in module.net.private_subnets : v]
   node_groups = {
     "yc-k8s-ng-01" = {
-      version     = "1.25"
+      version     = "1.35"
       description = "Kubernetes nodes group without internet access"
       nat         = false  # No public address is assigned to the node group.
       fixed_scale = {
